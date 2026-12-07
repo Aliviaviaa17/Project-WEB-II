@@ -1,45 +1,55 @@
-📚 Kumpulan Tugas Pemrograman Web (PHP & MySQL)
+🛒 Aplikasi Kasir Minimarket (PHP Native & MySQLi)
 
-Repositori ini berisi dua aplikasi berbasis web yang dibangun menggunakan PHP Native dan MySQL untuk memenuhi tugas praktikum pemrograman web, yaitu Aplikasi Kasir Minimarket dan Sistem Informasi Penggajian.
-
-📑 Daftar Proyek
-
-Tugas 1: Aplikasi Kasir Minimarket (kasir-minimarket/)
-
-Tugas 2: Sistem Informasi Penggajian (sistem-penggajian/)
-
-🛒 Tugas 1: Aplikasi Kasir Minimarket
-
-Aplikasi web sederhana untuk mengelola inventaris barang dan mencatat transaksi penjualan kasir secara real-time menggunakan ekstensi MySQLi (Prepared Statements & Database Transactions).
+Aplikasi web sederhana untuk mengelola inventaris barang dan mencatat transaksi penjualan kasir secara real-time. Dibangun menggunakan PHP Native dengan ekstensi MySQLi (Prepared Statements & Database Transactions) untuk menjaga keakuratan stok barang.
 
 ✨ Fitur Utama
 
-Daftar Inventaris Barang (index.php): Menampilkan seluruh daftar barang (Kode Barang, Nama Barang, Harga, dan Jumlah Stok) yang diurutkan dari data terbaru.
+Daftar Inventaris Barang (index.php)
 
-Tambah Data Barang (tambah_barang.php): Formulir penambahan barang baru dengan validasi input (kode barang unik, harga minimal Rp 1, dan stok minimal 0).
+Menampilkan seluruh daftar barang yang tersedia di minimarket (Kode Barang, Nama Barang, Harga dalam format Rupiah, dan Jumlah Stok) yang diurutkan dari data terbaru.
 
-Transaksi Kasir & Pemotongan Stok Otomatis (transaksi.php):
+Tambah Data Barang (tambah_barang.php)
 
-Validasi ketersediaan stok dan kecukupan pembayaran.
+Formulir untuk menambahkan barang baru ke dalam database dengan validasi input (kode barang unik, harga minimal Rp 1, dan stok tidak boleh negatif).
 
-Menggunakan MySQL Transaction (mysqli_begin_transaction & FOR UPDATE) untuk menjamin penyimpanan data penjualan dan pengurangan stok berjalan secara atomik.
+Transaksi Kasir & Pemotongan Stok Otomatis (transaksi.php)
 
-Menampilkan ringkasan transaksi beserta perhitungan uang kembalian.
+Pemilihan barang yang stoknya masih tersedia (stok > 0).
 
-📂 Struktur File (Tugas 1)
+Validasi ketersediaan stok dan kecukupan uang pembayaran pembeli.
+
+Menggunakan MySQL Transaction (mysqli_begin_transaction & FOR UPDATE) untuk menjamin penyimpanan data ke tabel penjualan, detail_penjualan, dan pengurangan stok pada tabel barang berjalan secara atomik (aman dari race condition).
+
+Menampilkan struk ringkasan transaksi beserta perhitungan uang kembalian.
+
+🛠️ Teknologi yang Digunakan
+
+Backend: PHP 7.4 / 8.x (MySQLi Extension)
+
+Database: MySQL / MariaDB
+
+Frontend: HTML5 & CSS3 (Internal Styling)
+
+Web Server: Apache (XAMPP / Laragon / WAMP)
+
+📂 Struktur File
 
 kasir-minimarket/
 ├── koneksi.php        # Konfigurasi koneksi ke database db_minimarket
-├── index.php          # Halaman utama (Daftar barang & navigasi)
-├── tambah_barang.php  # Halaman form tambah barang baru
-└── transaksi.php      # Halaman proses transaksi penjualan
+├── index.php          # Halaman utama (Dashboard daftar barang & navigasi)
+├── tambah_barang.php  # Halaman form untuk menambah barang baru
+├── transaksi.php      # Halaman proses transaksi penjualan & cetak ringkasan
+└── README.md          # Dokumentasi proyek
 
 
-🗄️ Skema Database (db_minimarket)
+🗄️ Struktur Database
+
+Buatlah database bernama db_minimarket dan jalankan kueri SQL berikut melalui phpMyAdmin atau terminal MySQL:
 
 CREATE DATABASE IF NOT EXISTS db_minimarket;
 USE db_minimarket;
 
+-- Tabel Barang
 CREATE TABLE barang (
     id_barang INT AUTO_INCREMENT PRIMARY KEY,
     kode_barang VARCHAR(50) NOT NULL UNIQUE,
@@ -48,6 +58,7 @@ CREATE TABLE barang (
     stok INT NOT NULL DEFAULT 0
 );
 
+-- Tabel Penjualan
 CREATE TABLE penjualan (
     id_penjualan INT AUTO_INCREMENT PRIMARY KEY,
     tanggal DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -56,6 +67,7 @@ CREATE TABLE penjualan (
     kembalian INT NOT NULL
 );
 
+-- Tabel Detail Penjualan
 CREATE TABLE detail_penjualan (
     id_detail INT AUTO_INCREMENT PRIMARY KEY,
     id_penjualan INT NOT NULL,
@@ -68,100 +80,29 @@ CREATE TABLE detail_penjualan (
 );
 
 
-💼 Tugas 2: Sistem Informasi Penggajian
+🚀 Cara Instalasi & Menjalankan Proyek
 
-Aplikasi web modern dengan tampilan dashboard responsif untuk mengelola data karyawan, jabatan, dan proses penggajian bulanan menggunakan koneksi PDO (Prepared Statements).
+Pindahkan Folder Proyek
+Letakkan seluruh file (koneksi.php, index.php, tambah_barang.php, transaksi.php) ke dalam folder root web server Anda (misalnya C:/xampp/htdocs/kasir-minimarket/).
 
-✨ Fitur Utama
+Aktifkan Web Server & Database
+Jalankan modul Apache dan MySQL melalui XAMPP/Laragon Control Panel.
 
-Dashboard Ringkasan (?page=dashboard): Menampilkan statistik real-time (Total Karyawan, Total Transaksi Penggajian, Total Gaji Dibayarkan) serta 5 riwayat penggajian terbaru.
+Import Struktur Database
 
-Manajemen Data Karyawan (?page=karyawan & ?page=tambah):
+Buka browser dan akses http://localhost/phpmyadmin.
 
-Input NIK (dengan validasi anti-duplikasi), Nama, Jabatan (gaji pokok tampil otomatis via JavaScript), dan Tanggal Masuk.
+Buat database baru bernama db_minimarket.
 
-Proteksi penghapusan karyawan yang sudah memiliki riwayat transaksi gaji.
+Jalankan skrip SQL di atas pada tab SQL.
 
-Proses Penggajian Cerdas (?page=penggajian):
+Sesuaikan Koneksi (koneksi.php)
+Pastikan kredensial koneksi sesuai dengan konfigurasi lokal Anda:
 
-Perhitungan otomatis Gaji Pokok dan Total Gaji Diterima (Gaji Pokok - Potongan) secara real-time.
-
-Validasi Periode & Tanggal: Mencegah penginputan gaji untuk tanggal atau bulan di masa depan.
-
-Anti-Gaji Ganda: Memastikan karyawan hanya dapat menerima gaji satu kali dalam satu periode bulan (YYYY-MM).
-
-Validasi Potongan: Memastikan nominal potongan tidak melebihi gaji pokok.
-
-Riwayat Penggajian (?page=riwayat): Pencatatan lengkap seluruh transaksi pembayaran gaji karyawan.
-
-📂 Struktur File (Tugas 2)
-
-sistem-penggajian/
-├── config.php         # Konfigurasi koneksi PDO & fungsi helper (rupiah, aman)
-├── index.php          # Logika backend (CRUD) & tampilan utama (routing berbasis parameter ?page)
-└── style.css          # Styling antarmuka modern & responsif
+$koneksi = mysqli_connect("localhost", "root", "", "db_minimarket");
 
 
-🗄️ Skema Database (db_penggajian)
+Jalankan Aplikasi
+Buka browser dan akses alamat:
 
-CREATE DATABASE IF NOT EXISTS db_penggajian CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE db_penggajian;
-
-CREATE TABLE jabatan (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nama_jabatan VARCHAR(100) NOT NULL,
-    gaji_pokok DECIMAL(15,2) NOT NULL
-);
-
-CREATE TABLE karyawan (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nik VARCHAR(30) NOT NULL UNIQUE,
-    nama VARCHAR(100) NOT NULL,
-    jabatan_id INT NOT NULL,
-    tanggal_masuk DATE NOT NULL,
-    FOREIGN KEY (jabatan_id) REFERENCES jabatan(id) ON DELETE RESTRICT
-);
-
-CREATE TABLE penggajian (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    karyawan_id INT NOT NULL,
-    periode VARCHAR(7) NOT NULL,
-    gaji_pokok DECIMAL(15,2) NOT NULL,
-    potongan DECIMAL(15,2) NOT NULL DEFAULT 0,
-    total_gaji DECIMAL(15,2) NOT NULL,
-    tanggal_bayar DATE NOT NULL,
-    UNIQUE KEY unik_gaji_bulanan (karyawan_id, periode),
-    FOREIGN KEY (karyawan_id) REFERENCES karyawan(id) ON DELETE RESTRICT
-);
-
--- Data Awal Jabatan
-INSERT INTO jabatan (nama_jabatan, gaji_pokok) VALUES
-('Manager', 8500000),
-('Supervisor', 6000000),
-('Staff Administrasi', 4500000),
-('Staff Operasional', 4000000);
-
-
-🛠️ Teknologi yang Digunakan
-
-Backend: PHP 7.4 / 8.x (MySQLi & PDO)
-
-Database: MySQL / MariaDB
-
-Frontend: HTML5, CSS3, Vanilla JavaScript
-
-Web Server: Apache (XAMPP / Laragon / WAMP)
-
-🚀 Cara Menjalankan Proyek
-
-Simpan Folder Proyek: Pindahkan masing-masing folder proyek ke dalam direktori root web server (misalnya C:/xampp/htdocs/).
-
-Aktifkan Server: Jalankan layanan Apache dan MySQL melalui XAMPP atau Laragon.
-
-Import Database: Buka http://localhost/phpmyadmin, buat database db_minimarket dan db_penggajian, lalu jalankan skrip SQL masing-masing pada tab SQL.
-
-Akses Aplikasi:
-
-Kasir Minimarket: http://localhost/kasir-minimarket/
-
-Sistem Penggajian: http://localhost/sistem-penggajian/
+http://localhost/kasir-minimarket/
