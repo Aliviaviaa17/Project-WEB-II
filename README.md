@@ -1,118 +1,69 @@
-📚 Kumpulan Tugas Pemrograman Web (PHP & MySQL)
+💼 Sistem Informasi Penggajian (PHP PDO & MySQL)
 
-Repositori ini berisi dua aplikasi berbasis web yang dibangun menggunakan PHP Native dan MySQL untuk memenuhi tugas praktikum pemrograman web, yaitu Aplikasi Kasir Minimarket dan Sistem Informasi Penggajian.
-
-📑 Daftar Proyek
-
-Tugas 1: Aplikasi Kasir Minimarket (kasir-minimarket/)
-
-Tugas 2: Sistem Informasi Penggajian (sistem-penggajian/)
-
-🛒 Tugas 1: Aplikasi Kasir Minimarket
-
-Aplikasi web sederhana untuk mengelola inventaris barang dan mencatat transaksi penjualan kasir secara real-time menggunakan ekstensi MySQLi (Prepared Statements & Database Transactions).
+Aplikasi web modern untuk mengelola data karyawan, jabatan, dan proses penggajian bulanan secara terstruktur. Dibangun menggunakan PHP Native dengan koneksi PDO (Prepared Statements), antarmuka responsif bergaya dashboard modern, serta validasi ketat untuk mencegah kesalahan pembayaran gaji.
 
 ✨ Fitur Utama
 
-Daftar Inventaris Barang (index.php): Menampilkan seluruh daftar barang (Kode Barang, Nama Barang, Harga, dan Jumlah Stok) yang diurutkan dari data terbaru.
+Dashboard Ringkasan (?page=dashboard)
 
-Tambah Data Barang (tambah_barang.php): Formulir penambahan barang baru dengan validasi input (kode barang unik, harga minimal Rp 1, dan stok minimal 0).
+Menampilkan statistik utama secara real-time: Total Karyawan, Total Transaksi Penggajian, dan Total Gaji yang Telah Dibayarkan.
 
-Transaksi Kasir & Pemotongan Stok Otomatis (transaksi.php):
+Tabel ringkasan 5 transaksi penggajian terbaru.
 
-Validasi ketersediaan stok dan kecukupan pembayaran.
+Manajemen Data Karyawan (?page=karyawan & ?page=tambah)
 
-Menggunakan MySQL Transaction (mysqli_begin_transaction & FOR UPDATE) untuk menjamin penyimpanan data penjualan dan pengurangan stok berjalan secara atomik.
+Tambah Karyawan: Input NIK (dengan validasi anti-duplikasi), Nama, Jabatan, dan Tanggal Masuk. Gaji pokok tampil otomatis secara dinamis saat jabatan dipilih.
 
-Menampilkan ringkasan transaksi beserta perhitungan uang kembalian.
+Daftar & Hapus Karyawan: Menampilkan seluruh karyawan beserta detail jabatan dan gaji pokok, dilengkapi proteksi foreign key agar karyawan yang sudah memiliki riwayat gaji tidak terhapus secara tidak sengaja.
 
-📂 Struktur File (Tugas 1)
+Proses Penggajian Cerdas (?page=penggajian)
 
-kasir-minimarket/
-├── koneksi.php        # Konfigurasi koneksi ke database db_minimarket
-├── index.php          # Halaman utama (Daftar barang & navigasi)
-├── tambah_barang.php  # Halaman form tambah barang baru
-└── transaksi.php      # Halaman proses transaksi penjualan
-
-
-🗄️ Skema Database (db_minimarket)
-
-CREATE DATABASE IF NOT EXISTS db_minimarket;
-USE db_minimarket;
-
-CREATE TABLE barang (
-    id_barang INT AUTO_INCREMENT PRIMARY KEY,
-    kode_barang VARCHAR(50) NOT NULL UNIQUE,
-    nama_barang VARCHAR(100) NOT NULL,
-    harga INT NOT NULL,
-    stok INT NOT NULL DEFAULT 0
-);
-
-CREATE TABLE penjualan (
-    id_penjualan INT AUTO_INCREMENT PRIMARY KEY,
-    tanggal DATETIME DEFAULT CURRENT_TIMESTAMP,
-    total INT NOT NULL,
-    bayar INT NOT NULL,
-    kembalian INT NOT NULL
-);
-
-CREATE TABLE detail_penjualan (
-    id_detail INT AUTO_INCREMENT PRIMARY KEY,
-    id_penjualan INT NOT NULL,
-    id_barang INT NOT NULL,
-    jumlah INT NOT NULL,
-    harga INT NOT NULL,
-    subtotal INT NOT NULL,
-    FOREIGN KEY (id_penjualan) REFERENCES penjualan(id_penjualan) ON DELETE CASCADE,
-    FOREIGN KEY (id_barang) REFERENCES barang(id_barang) ON DELETE RESTRICT
-);
-
-
-💼 Tugas 2: Sistem Informasi Penggajian
-
-Aplikasi web modern dengan tampilan dashboard responsif untuk mengelola data karyawan, jabatan, dan proses penggajian bulanan menggunakan koneksi PDO (Prepared Statements).
-
-✨ Fitur Utama
-
-Dashboard Ringkasan (?page=dashboard): Menampilkan statistik real-time (Total Karyawan, Total Transaksi Penggajian, Total Gaji Dibayarkan) serta 5 riwayat penggajian terbaru.
-
-Manajemen Data Karyawan (?page=karyawan & ?page=tambah):
-
-Input NIK (dengan validasi anti-duplikasi), Nama, Jabatan (gaji pokok tampil otomatis via JavaScript), dan Tanggal Masuk.
-
-Proteksi penghapusan karyawan yang sudah memiliki riwayat transaksi gaji.
-
-Proses Penggajian Cerdas (?page=penggajian):
-
-Perhitungan otomatis Gaji Pokok dan Total Gaji Diterima (Gaji Pokok - Potongan) secara real-time.
+Perhitungan otomatis Gaji Pokok dan Total Gaji Diterima (Gaji Pokok - Potongan) secara real-time menggunakan JavaScript.
 
 Validasi Periode & Tanggal: Mencegah penginputan gaji untuk tanggal atau bulan di masa depan.
 
-Anti-Gaji Ganda: Memastikan karyawan hanya dapat menerima gaji satu kali dalam satu periode bulan (YYYY-MM).
+Anti-Gaji Ganda: Memastikan setiap karyawan hanya dapat menerima pembayaran gaji satu kali dalam satu periode bulan (YYYY-MM).
 
-Validasi Potongan: Memastikan nominal potongan tidak melebihi gaji pokok.
+Validasi Potongan: Memastikan nominal potongan tidak melebihi gaji pokok karyawan.
 
-Riwayat Penggajian (?page=riwayat): Pencatatan lengkap seluruh transaksi pembayaran gaji karyawan.
+Riwayat Penggajian (?page=riwayat)
 
-📂 Struktur File (Tugas 2)
+Pencatatan lengkap seluruh transaksi gaji meliputi NIK, Nama, Jabatan, Periode, Gaji Pokok, Potongan, Total Diterima, dan Tanggal Bayar.
+
+🛠️ Teknologi yang Digunakan
+
+Backend: PHP 7.4 / 8.x (PDO Extension)
+
+Database: MySQL / MariaDB (utf8mb4)
+
+Frontend: HTML5, CSS3 (Custom Modern UI & Google Fonts Inter), Vanilla JavaScript
+
+Web Server: Apache (XAMPP / Laragon / WAMP)
+
+📂 Struktur File
 
 sistem-penggajian/
-├── config.php         # Konfigurasi koneksi PDO & fungsi helper (rupiah, aman)
-├── index.php          # Logika backend (CRUD) & tampilan utama (routing berbasis parameter ?page)
-└── style.css          # Styling antarmuka modern & responsif
+├── config.php      # Konfigurasi koneksi database PDO & fungsi helper (rupiah, aman)
+├── index.php       # Logika backend (CRUD) dan tampilan antarmuka utama (SPA-like routing)
+├── style.css       # Styling antarmuka modern (Sidebar, Cards, Table, Responsive)
+└── README.md       # Dokumentasi proyek
 
 
-🗄️ Skema Database (db_penggajian)
+🗄️ Struktur Database
+
+Buatlah database bernama db_penggajian dan jalankan kueri SQL berikut untuk membuat struktur tabel beserta contoh data jabatan awal:
 
 CREATE DATABASE IF NOT EXISTS db_penggajian CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE db_penggajian;
 
+-- Tabel Jabatan
 CREATE TABLE jabatan (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nama_jabatan VARCHAR(100) NOT NULL,
     gaji_pokok DECIMAL(15,2) NOT NULL
 );
 
+-- Tabel Karyawan
 CREATE TABLE karyawan (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nik VARCHAR(30) NOT NULL UNIQUE,
@@ -122,10 +73,11 @@ CREATE TABLE karyawan (
     FOREIGN KEY (jabatan_id) REFERENCES jabatan(id) ON DELETE RESTRICT
 );
 
+-- Tabel Penggajian
 CREATE TABLE penggajian (
     id INT AUTO_INCREMENT PRIMARY KEY,
     karyawan_id INT NOT NULL,
-    periode VARCHAR(7) NOT NULL,
+    periode VARCHAR(7) NOT NULL, -- Format: YYYY-MM
     gaji_pokok DECIMAL(15,2) NOT NULL,
     potongan DECIMAL(15,2) NOT NULL DEFAULT 0,
     total_gaji DECIMAL(15,2) NOT NULL,
@@ -134,7 +86,7 @@ CREATE TABLE penggajian (
     FOREIGN KEY (karyawan_id) REFERENCES karyawan(id) ON DELETE RESTRICT
 );
 
--- Data Awal Jabatan
+-- Data Awal Jabatan (Opsional)
 INSERT INTO jabatan (nama_jabatan, gaji_pokok) VALUES
 ('Manager', 8500000),
 ('Supervisor', 6000000),
@@ -142,26 +94,41 @@ INSERT INTO jabatan (nama_jabatan, gaji_pokok) VALUES
 ('Staff Operasional', 4000000);
 
 
-🛠️ Teknologi yang Digunakan
+🚀 Cara Instalasi & Menjalankan Proyek
 
-Backend: PHP 7.4 / 8.x (MySQLi & PDO)
+Simpan File Proyek
+Letakkan file config.php, index.php (atau sesuaikan nama file jika menggunakan index_2.php), dan style.css ke dalam folder direktori web server Anda (misalnya C:/xampp/htdocs/sistem-penggajian/).
 
-Database: MySQL / MariaDB
+Jalankan Server Lokal
+Buka XAMPP atau Laragon, lalu aktifkan layanan Apache dan MySQL.
 
-Frontend: HTML5, CSS3, Vanilla JavaScript
+Setup Database
 
-Web Server: Apache (XAMPP / Laragon / WAMP)
+Buka http://localhost/phpmyadmin.
 
-🚀 Cara Menjalankan Proyek
+Buat database baru bernama db_penggajian.
 
-Simpan Folder Proyek: Pindahkan masing-masing folder proyek ke dalam direktori root web server (misalnya C:/xampp/htdocs/).
+Jalankan skrip SQL pada bagian Struktur Database di atas melalui tab SQL.
 
-Aktifkan Server: Jalankan layanan Apache dan MySQL melalui XAMPP atau Laragon.
+Konfigurasi Koneksi (config.php)
+Pastikan pengaturan kredensial database di config.php sudah sesuai dengan lingkungan lokal Anda:
 
-Import Database: Buka http://localhost/phpmyadmin, buat database db_minimarket dan db_penggajian, lalu jalankan skrip SQL masing-masing pada tab SQL.
+$host = "localhost";
+$db   = "db_penggajian";
+$user = "root";
+$pass = "";
 
-Akses Aplikasi:
 
-Kasir Minimarket: http://localhost/kasir-minimarket/
+Buka Aplikasi
+Akses melalui browser di alamat:
 
-Sistem Penggajian: http://localhost/sistem-penggajian/
+http://localhost/sistem-penggajian/
+
+
+🔒 Fitur Keamanan & Validasi
+
+PDO Prepared Statements: Melindungi seluruh interaksi database dari serangan SQL Injection.
+
+XSS Protection: Menggunakan fungsi helper aman() berbasis htmlspecialchars(..., ENT_QUOTES, 'UTF-8') pada setiap output data ke HTML.
+
+Database Constraint (UNIQUE & RESTRICT): Mencegah duplikasi pembayaran gaji pada periode yang sama di level database serta menjaga integritas data riwayat karyawan.
